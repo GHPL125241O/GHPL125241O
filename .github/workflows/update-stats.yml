@@ -1,0 +1,120 @@
+name: Update Graveyard Stats
+
+# Regenerates the module / CTF charts and the contribution graph, then commits them.
+#   - every day at 00:05 IST (18:35 UTC the day before)
+#   - whenever you edit data/modules.json or data/ctfs.json
+#   - manually from the Actions tab, optionally logging a module or CTF at the same time
+on:
+  schedule:
+    - cron: "35 18 * * *"
+  push:
+    paths:
+      - "data/modules.json"
+      - "data/ctfs.json"
+  workflow_dispatch:
+    inputs:
+      log_type:
+        description: "Log an entry first? (none = just regenerate)"
+        type: choice
+        default: none
+        options: [none, module, ctf]
+      name:
+        description: "Module / challenge name (needed when logging)"
+        type: string
+        default: ""
+      platform:
+        description: "Platform, e.g. THM, HTB, PortSwigger (needed when logging)"
+        type: string
+        default: ""
+      category:
+        description: "Category, e.g. Web, Linux, Active Directory"
+        type: string
+        default: "General"
+      difficulty:
+        description: "CTF difficulty (ctf only)"
+        type: choice
+        default: easy
+        options: [easy, medium, hard, insane]
+      points:
+        description: "CTF points (ctf only, optional)"
+        type: string
+        default: ""
+      date:
+        description: "YYYY-MM-DD (blank = today in IST)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write # the only permission needed: commit the regenerated files
+
+concurrency:
+  group: update-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Our own commits never re-trigger this (GITHUB_TOKEN pushes don't), but guard anyway.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Inputs go through env vars, never straight into the shell, so they cannot inject commands.
+      - name: Log entry (manual runs only)
+        if: github.event_name == 'workflow_dispatch' && inputs.log_type != 'none'
+        env:
+          LOG_TYPE: ${{ inputs.log_type }}
+          LOG_NAME: ${{ inputs.name }}
+          LOG_PLATFORM: ${{ inputs.platform }}
+          LOG_CATEGORY: ${{ inputs.category }}
+          LOG_DIFFICULTY: ${{ inputs.difficulty }}
+          LOG_POINTS: ${{ inputs.points }}
+          LOG_DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          if [ -z "$LOG_NAME" ] || [ -z "$LOG_PLATFORM" ]; then
+            echo "::error::name and platform are required when logging an entry"
+            exit 1
+          fi
+          args=("$LOG_TYPE" "$LOG_NAME" --platform "$LOG_PLATFORM" --category "${LOG_CATEGORY:-General}" --no-render)
+          if [ -n "$LOG_DATE" ]; then args+=(--date "$LOG_DATE"); fi
+          if [ "$LOG_TYPE" = "ctf" ]; then
+            args+=(--difficulty "$LOG_DIFFICULTY")
+            if [ -n "$LOG_POINTS" ]; then args+=(--points "$LOG_POINTS"); fi
+          fi
+          python scripts/log.py "${args[@]}"
+
+      - name: Regenerate module and CTF charts
+        run: python scripts/charts.py
+
+      # Failing here (say, a missing token) must not stop the other charts from being committed.
+      - name: Regenerate contribution graph
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/contributions.py
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore(stats): update the graveyard [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "Push failed (attempt $attempt), retrying..."
+            sleep 5
+          done
+          echo "::error::Could not push the update."
+          exit 1

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local website preview output (built by scripts/preview.py and the Pages workflow)
+_site/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Never commit secrets
+.env
+*.pem
+*.key
