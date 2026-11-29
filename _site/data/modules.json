@@ -1,0 +1,4 @@
+{
+  "_readme": "Source of truth for the 'Rituals Completed' chart. One entry per completed module. Add entries by hand, with `python scripts/log.py module ...`, or from the Actions tab. Entries with \"sample\": true are demo data: delete them with `python scripts/log.py clear-samples`.",
+  "entries": []
+}
