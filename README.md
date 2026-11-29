@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="GPHL125241O, The Ghost of Hacking. Pentester and Red Teamer, in a moonlit graveyard with floating ghosts." width="100%">
+<img src="assets/hero.svg" alt="GHPL125241O, The Ghost of Hacking. Pentester and Red Teamer, in a moonlit graveyard with floating ghosts." width="100%">
 
 <br>
 
 <a href="https://github.com/Ghost-Protocol-Lab"><img alt="Ghost Protocol Labs" src="https://img.shields.io/badge/Ghost_Protocol_Labs-12704a?style=for-the-badge&logo=github&logoColor=white"></a>
-<a href="https://gphl125241o.github.io/GPHL125241O/"><img alt="Website" src="https://img.shields.io/badge/Website-5b3fb0?style=for-the-badge&logoColor=white"></a>
+<a href="https://ghpl125241o.github.io/GHPL125241O/"><img alt="Website" src="https://img.shields.io/badge/Website-5b3fb0?style=for-the-badge&logoColor=white"></a>
 <!-- TODO: after enabling GitHub Pages, check the website URL above matches Settings > Pages -->
 
 </div>
@@ -14,7 +14,7 @@
 
 <h2 align="center"><img src="assets/header-intro.svg" alt="From Beyond the Firewall" width="100%"></h2>
 
-I'm **GPHL125241O**, a penetration tester and red teamer. I work in the gap between "it works" and "it's secure": enumerating, breaking (with permission), and then explaining exactly how to fix what I broke.
+I'm **GHPL125241O**, a penetration tester and red teamer. I work in the gap between "it works" and "it's secure": enumerating, breaking (with permission), and then explaining exactly how to fix what I broke.
 
 I run [**Ghost Protocol Labs**](https://github.com/Ghost-Protocol-Lab), our offensive security lab, where we publish practical write-ups, organize events and share daily challenges for people learning to hack.
 
@@ -102,7 +102,7 @@ I run [**Ghost Protocol Labs**](https://github.com/Ghost-Protocol-Lab), our offe
 <div align="center">
 
 <a href="https://github.com/Ghost-Protocol-Lab"><img alt="Ghost Protocol Labs" src="https://img.shields.io/badge/Ghost_Protocol_Labs-12704a?style=for-the-badge&logo=github&logoColor=white"></a>
-<a href="https://gphl125241o.github.io/GPHL125241O/"><img alt="Website" src="https://img.shields.io/badge/Website-5b3fb0?style=for-the-badge&logoColor=white"></a>
+<a href="https://ghpl125241o.github.io/GHPL125241O/"><img alt="Website" src="https://img.shields.io/badge/Website-5b3fb0?style=for-the-badge&logoColor=white"></a>
 <a href="TODO_LINKEDIN_URL"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-1a1f26?style=for-the-badge&logoColor=39ff9c"></a>
 <a href="TODO_X_URL"><img alt="X" src="https://img.shields.io/badge/X-1a1f26?style=for-the-badge&logoColor=39ff9c"></a>
 <a href="mailto:TODO_EMAIL"><img alt="Email" src="https://img.shields.io/badge/Email-1a1f26?style=for-the-badge&logoColor=39ff9c"></a>

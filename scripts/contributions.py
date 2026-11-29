@@ -59,7 +59,7 @@ def fetch(login: str, token: str, end: dt.date) -> dict[dt.date, int]:
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=body,
-        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "gphl-profile-generator"},
+        headers={"Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "ghpl-profile-generator"},
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as r:

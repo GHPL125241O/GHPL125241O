@@ -1,4 +1,4 @@
-/* GPHL125241O: site behaviour. Plain vanilla JS, no dependencies.
+/* GHPL125241O: site behaviour. Plain vanilla JS, no dependencies.
  *  1. atmosphere: stars, drifting ghosts, parallax moon, cursor trail
  *  2. typing role line, scroll reveal, active nav link
  *  3. charts rendered from data/modules.json, data/ctfs.json and data/contributions.json

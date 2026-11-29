@@ -1,4 +1,4 @@
-"""Shared palette, paths, date helpers and SVG helpers for the GPHL125241O generators.
+"""Shared palette, paths, date helpers and SVG helpers for the GHPL125241O generators.
 
 Everything here is plain standard-library Python. Edit the constants below to
 re-theme every generated SVG at once.
@@ -15,7 +15,7 @@ DATA = ROOT / "data"
 ASSETS = ROOT / "assets"
 
 # --- identity ---------------------------------------------------------------
-USERNAME = "GPHL125241O"
+USERNAME = "GHPL125241O"
 ALIAS = "The Ghost of Hacking"
 TIMEZONE = "Asia/Kolkata"  # "today" and the daily cron are both IST
 

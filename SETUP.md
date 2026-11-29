@@ -2,22 +2,45 @@
 
 Everything is already built. This file lists what only **you** can do (accounts, links, switches in GitHub's settings).
 
+## What you need first
+
+- **A GitHub account** with the username `GHPL125241O` and Actions enabled (the default). Public repos get free Actions minutes and free Pages, so no paid plan is needed.
+- **Git** on your computer, with your identity set and a way to push (an SSH key, or a personal access token over HTTPS):
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+- **Python 3.9 or newer**, only if you want the command-line tools (`log.py`, `preview.py`). They use the standard library, so there is nothing to `pip install`.
+- **Optional:** `rsvg-convert` (package `librsvg2-bin` on Debian and Kali), only if you re-run `make_static_assets.py` and want it to rebuild the social-share image `og-image.png`.
+
+Nothing else: no Node, no Docker, no database.
+
 ## 1. Create the repository
 
 The profile README only shows on your profile if the repo is named **exactly** like your username, and is **public**.
 
-1. On GitHub: **New repository** > name `GPHL125241O` > **Public**. Do **not** tick "Add a README".
+1. On GitHub: **New repository** > name `GHPL125241O` > **Public**. Do **not** tick "Add a README".
 2. From this folder:
 
 ```bash
 git init -b main
 git add .
 git commit -m "feat: haunted profile"
-git remote add origin https://github.com/GPHL125241O/GPHL125241O.git
+git remote add origin https://github.com/GHPL125241O/GHPL125241O.git
 git push -u origin main
 ```
 
 Your profile page will now show `README.md`.
+
+> **Hidden folders get lost in the browser.** The workflows live in `.github/workflows/`, and a folder that starts with a dot is hidden. Dragging files into GitHub's website, or selecting them in a file manager with hidden files switched off (Ctrl+H shows them), silently leaves it out. If you upload in the browser anyway, or the **Actions** tab shows no "Deploy Website" and "Update Graveyard Stats", run this from this folder. It adds only the files the repo is missing and never overwrites anything:
+>
+> ```bash
+> bash publish.sh
+> ```
+>
+> If files already in your repo are out of date (for example, a wrong spelling of your username), run `OVERWRITE=1 bash publish.sh` instead. It replaces those files with the ones in this folder, and never touches `data/`.
 
 ## 2. Fill in the placeholders
 
@@ -38,16 +61,21 @@ The Ghost Protocol Labs link (`https://github.com/Ghost-Protocol-Lab`) and the f
 
 ## 3. Turn on GitHub Pages
 
+Your first push also starts the Deploy Website workflow. If Pages was not enabled yet it will fail with a red X. That is expected and harmless: enable Pages, then re-run it.
+
 1. **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 2. **Actions > Deploy Website > Run workflow**.
-3. When it finishes, the URL shows under Settings > Pages. It should be `https://gphl125241o.github.io/GPHL125241O/`. If it is different (custom domain, renamed repo), update the website badge in `README.md` and the three absolute URLs in `site/index.html` (`canonical`, `og:url`, `og:image`).
+3. When it finishes, the URL shows under Settings > Pages. It should be `https://ghpl125241o.github.io/GHPL125241O/`. If it is different (custom domain, renamed repo), update the website badge in `README.md` and the three absolute URLs in `site/index.html` (`canonical`, `og:url`, `og:image`).
 
 After that the site redeploys by itself whenever `site/**` changes or the nightly stats job finishes.
 
 ## 4. Run the stats workflow once
 
+Your first push touches `data/`, so this workflow usually starts by itself. Look in the Actions tab first; if it already ran, you can skip to the check below.
+
 1. **Actions > Update Graveyard Stats > Run workflow** (leave "log_type" as `none`).
 2. It regenerates the charts and the real contribution graph, then commits them.
+3. Pull the bot's commit before you edit anything locally: `git pull`.
 
 If the **contribution graph** step shows a warning, the default token could not read your contributions. Fix it:
 
@@ -104,6 +132,13 @@ python scripts/contributions.py --demo --out /tmp/demo.svg --json-out none   # p
 - **Hero text, rotating titles, section headers:** the top of `scripts/make_static_assets.py` (`TAGLINE`, `TITLES`, `HEADERS`), then run `python scripts/make_static_assets.py`. For the site's typing line, edit `roles` in `site/js/main.js`.
 - GitHub caches README images for a few minutes, so new art can take a moment to show up.
 
+## Good to know
+
+- **Late runs:** GitHub can start scheduled workflows 10 to 60 minutes late when it is busy, so the "00:05 IST" update may land a little after midnight.
+- **The 60-day rule:** GitHub pauses scheduled workflows in public repos that have had no activity for 60 days. The nightly job commits whenever the charts change (the "as of" date changes daily), which should keep the repo active. If GitHub ever emails you that the schedule was disabled, open the Actions tab and re-enable it.
+- **Which contributions count:** the graph shows public contributions. To include private ones you need the `GH_PAT` secret and the profile setting from step 4.
+- **Using it from a phone:** the Run workflow form works in a mobile browser on github.com.
+
 ## What's in the repo
 
 ```
@@ -114,6 +149,7 @@ data/                      modules.json, ctfs.json (you edit)  |  contributions.
 scripts/                   log.py (CLI), charts.py, contributions.py, make_static_assets.py, preview.py, theme.py
 site/                      the GitHub Pages website (plain HTML, CSS, JS)
 .github/workflows/         update-stats.yml (nightly + on demand)  |  pages.yml (deploys the site)
+publish.sh                 adds any missing files (hidden folders too) to your GitHub repo; run it once with `bash publish.sh`
 ```
 
 ## Security notes
